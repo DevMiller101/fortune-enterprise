@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fortune Enterprise</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="style.css">
+<style>
+
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">Fortune Enterprise</div>
+  <details>
+  <summary class="icons">☰</summary>
+  <div id="menu">
+  <a href="#link1"> All product</a>
+  <br>
+  <br>
+  <a href="#link2"> Contact</a>
+  </div>
+  </details>
+</header>
+
+<section>
+  <div id="hero">
+        <p>Fortune<br>Enterprise
+		<br>
+		<span id="but">Customers satisfaction is our priority</span>
+		</p>
+    </div>
+</section>
+
+<section class="section">
+  <img class="bottle" src="img4.jpg" alt="perfume">
+  <div class="script">Storm collection</div>
+  <div class="sub">Scent nice with the all lasting scent of Storm.</div>
+    <button class="shop-btn"><a href="#col" class="blue">Shop All</a></button>
+</section>
+
+<section class="section section-dark">
+  <img class="bottle" style="margin-top:20px" src="img5.jpg" alt="perfume">
+  <div class="script">Touch Collections</div>
+  <div class="sub">Bring out the sense of warmth and intimacy with Touch.</div>
+    <button class="shop-btn"><a href="#mos" class="blue">Shop All</a></button>
+</section>
+<div id="product">
+<h2 id="link1"> All products</h2>
+<h3 id="col">Storm collection</h3>
+<div onclick="openProduct('img1.jpg')" style="border:1px solid rgb(173,213,230); padding:10px; border-radius:10px; cursor:pointer; color:black; margin-bottom:20px;">
+        <div class="pro">
+            <img src="img1.jpg" class="product">
+            <p style="color: white;">
+                <b>Storm (200ml)</b> - 3000 NGN
+				<br>
+				<span>id - #549 </span>
+				<button class="order">
+				<a href="#orderform">Order</a>
+				</button>
+            </p>
+        </div>
+    </div>
+	<div onclick="openProduct('img4.jpg')" style="border:1px solid rgb(173,213,230); padding:10px; border-radius:10px; cursor:pointer; color:black; margin-bottom:20px;">
+        <div class="pro">
+            <img src="img4.jpg" class="product">
+            <p style="color: white;">
+                <b>Storm(200ml) combo</b> - 4500 NGN
+				<br>
+				<span>id - #175 </span>
+				<button class="order">
+				<a href="#orderform">Order</a>
+				</button>
+            </p>
+        </div>
+    </div>
+	
+	<h3 id="mos">Mosuf collection</h3>
+	<div onclick="openProduct('img3.jpg')" style="border:1px solid rgb(173,213,230); padding:10px; border-radius:10px; cursor:pointer; color:black; margin-bottom:20px;">
+        <div class="pro">
+            <img src="img3.jpg" class="product">
+            <p style="color: white;">
+                <b>Mosuf combo</b> - 4500 NGN
+				<br>
+				<span>id - #295 </span>
+				<button class="order">
+				<a href="#orderform">Order</a>
+				</button>
+            </p>
+        </div>
+    </div>
+	
+	<section class="section section-dark">
+  <img class="bottle" style="margin-top:20px" src="img5.jpg" alt="perfume">
+  <div class="script">Aventos Combo</div>
+   <button class="orderspecial">
+   <a href="#orderform">Order</a>
+	</button>
+</section>
+
+	<section class="section section-dark">
+  <img class="bottle" style="margin-top:20px" src="img.jpg" alt="perfume">
+  <div class="script">Special</div>
+   <button class="orderspecial">
+   <a href="#orderform">Order</a>
+	</button>
+</section>
+	
+	<div id="formit">
+	<p style="color:black;" id="orderform">
+	To place an order, get the product id and fill the form below or <a href="https://wa.me/23481135739" style="text-decoration:none;">contact us.</a>
+	</p>
+	<form class="form" action="https://formsubmit.co/aghoghouzezi@gmail.com" method="POST">
+<input type="text" name="name" placeholder="Enter your name" required>
+<input type="tel" name="phone" placeholder="Enter your phone number" required>
+<input type="text" name="Product id" placeholder="Enter product id, e.g #123" required>
+<input type="email" name="email" placeholder="Enter your email">
+<br>
+<button type="submit" onclick="alert('Order successfully sent to our email')">PLace Order</button>
+</form>
+</div>
+
+<div class="footer">
+	<div id="end">
+	<div id="info">
+	<a href="https://wa.me/2349081461317" id="link2"><img src="whatsapp-image.jpg"> 09081461317</a>
+<a href="tiktok.com/@tammzyjewelry"><img src="tiktok-image.jpg"> @tammzyjewelleries</a>
+</div>
+<p style="color:white; text-align:center;">Email: tamiloreyaya@gmail.com</p>
+<P style="color:white; text-align:center;"> Get your quality jewelries now </p>
+</div>
+<span>
+© 2026 Fortune Enterprise
+</span>
+</div>
+
+    <div id="box" onclick="if(location.hash){ history.back(); } else { this.style.display='none'; }" style="display:none; position:fixed; top:0; left:0; background:rgba(0,0,0,0.8); width:100%; height:95%; justify-content:center; align-items:center;">
+        <div style="padding:20px; border-radius:10px;" onclick="event.stopPropagation()">
+            <img src="img.jpg" style="width:95%;">
+        </div>
+    <script>
+        function openProduct(imageName) {
+            document.querySelector('#box img').src = imageName;
+            document.getElementById('box').style.display = 'flex';
+            history.pushState({
+                boxOpen: true
+            }, '', '#view');
+        }
+        window.addEventListener('popstate', function() {
+            document.getElementById('box').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
